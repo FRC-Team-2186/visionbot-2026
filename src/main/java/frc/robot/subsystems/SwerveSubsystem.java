@@ -62,14 +62,14 @@ public class SwerveSubsystem extends SubsystemBase {
 
   @Override
   public void periodic() {
-    var visionData = mCamera.getAllUnreadResults();
-    for (var visionResult : visionData) {
-        var target = visionResult.getBestTarget();
-        // TODO: Do something with the target data
-    }
+    // var visionData = mCamera.getAllUnreadResults();
+    // for (var visionResult : visionData) {
+    //     var target = visionResult.getBestTarget();
+    //     // TODO: Do something with the target data
+    // }
   }
 
-  /**
+  /**w
    * This will zero (calibrate) the robot to assume the current position is facing
    * forward
    * <p>
@@ -188,6 +188,16 @@ public class SwerveSubsystem extends SubsystemBase {
     });
   }
 
+  public void driveRobotOriented(Double pTranslationX, Double pTranslationY, Double pAngularRotation){
+    var translation = new Translation2d(pTranslationX, pTranslationY)
+          .times(getSwerveDrive().getMaximumChassisVelocity());
+    var scaled = SwerveMath.scaleTranslation(translation, 0.8);
+
+    var rotation = Math.pow(pAngularRotation, 3) * getSwerveDrive().getMaximumChassisAngularVelocity();
+
+    mSwerveDrive.drive(scaled, rotation, false, false);
+  } 
+
   public void driveRobotOriented(ChassisSpeeds velocity) {
     mSwerveDrive.drive(velocity);
   }
@@ -200,5 +210,9 @@ public class SwerveSubsystem extends SubsystemBase {
 
   public void driveFieldOriented(ChassisSpeeds velocity) {
     mSwerveDrive.driveFieldOriented(velocity);
+  }
+
+  public PhotonCamera getCamera(){
+    return mCamera;
   }
 }

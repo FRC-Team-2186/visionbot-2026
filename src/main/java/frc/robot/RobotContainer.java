@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.commands.aimperiodic;
 import frc.robot.subsystems.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 
@@ -41,6 +42,8 @@ public class RobotContainer {
     mSwerveDrive.setDefaultCommand(defaultDriveCommand);
 
     mDriverController.a().onTrue(mSwerveDrive.zeroGyroCommand());
+
+    mDriverController.b().whileTrue(new aimperiodic(mSwerveDrive, mDriverController));
   }
 
   public Command getAutonomousCommand() {

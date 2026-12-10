@@ -32,88 +32,17 @@ import edu.wpi.first.units.measure.Voltage;
 @SuppressWarnings("unused")
 public final class Constants {
     public static final double DRIVE_MAX_SPEED = 3.66;
-
-    /*
-     * Test CAN ID's public static final int FuelIntakeCanID = 10; public static
-     * final int PivotIntakeCanID = 22;
-     */
-
-    /*
-     * public enum MotorTypeProfile { NEO, // Standard NEO brushless motor VORTEX //
-     * High-performance NEO Vortex motor }
-     * 
-     * public static final double kMaxRpm_SparkMaxNeo = 5676.0; // NEO free speed
-     * public static final double
-     * kMaxRpm_FlexVortex = 6784.0; // Vortex free speed
-     * 
-     * public static final MotorTypeProfile kMotorTypeProfile =
-     * MotorTypeProfile.NEO;
-     * 
-     * public static final double kMaxRpm_Motor = (kMotorTypeProfile ==
-     * MotorTypeProfile.NEO) ? kMaxRpm_SparkMaxNeo :
-     * kMaxRpm_FlexVortex;
-     * 
-     * public static final double kFF = 12.0 / kMaxRpm_Motor;
-     */
-
-    public static final int FuelIntakeCanID = 24;
-    public static final int PivotIntakeCanID = 22;
-    public static final int PivotIntakeFollowerCanID = 11;
-
-    public static final int pos = 0;
-
-    // public double[] rpm_chart = {0,1649.75,2760.1,3910.5};
-    // public double[] rpm_chart = {0,1649.75,3910.5,6350.5};
-    public static final double lowRpm = 2760.1;
-    public static final double mediumRpm = 3331.5;
-    public static final double highRpm = 4190.5;
-    public static final double highestRpm = 4895.5;
-
-    public static double[] rpm_chart = { lowRpm, mediumRpm, highRpm, highestRpm };
-
-    public static int BottomPivitSwitchDioChannel = 0;
-    public static int TopPivitSwitchDioChannel = 1;
-
-    public static int BottomClimbSwitchDioChannel = 2;
-    public static int TopClimbSwitchDioChannel = 3;
-
-    // public double[] voltage_chart = {0,3,5,7};
-    // public double[] voltage_chart = {0,3,7,12};
-    public static final double lowVoltage = 5;
-    public static final double mediumVoltage = 6;
-    public static final double highVoltage = 7.5;
-    public static final double highestVoltage = 8.75;
-    public static double[] voltage_chart = { lowVoltage, mediumVoltage, highVoltage, highestVoltage };
-
-    // Inches
-    public static double[] distance_chart_inches = { 66, 117, 135.24, 153.5 };
-
-    // Feet
-    public static double[] distance_chart_feet = { 5.5, 9.75, 11.27, 12.791 };
-
-    // Meters
-    public static double[] distance_chart_meters = { 1.6764, 2.9718, 3.435096, 3.8986968 };
-
-    public static final int ClimbMotorCanID = 60;
-
-    public static final int kNearShotIndex = 0;
-    public static final int kMidShotIndex = 1;
-    public static final int kHighShotIndex = 2;
-    public static final int kFarShotIndex = 3;
-
-    public static final double kFeederToleranceRpm = 50.0;
-    public static final double kFeederToleranceRpmFar = 100.0;
-    public static final double kFeederLogPeriodSec = 0.25;
-
-    public static final double fuelIntakeSpeed = 0.4;
-    public static final double fuelIntakeSpeedReverse = -0.4;
-    public static final double PivotIntakeSpeed = .05;
-    public static final double PivotIntakeSpeedReverse = -.075;
+    
+    public static final double VISION_TURN_kP = 0.1;
 
     public static class OperatorConstants {
         public static final int kDriverControllerPort = 0;
         public static final int kOperatorControllerPort = 1;
     }
+
+    public static final double kMaxLinearSpeed = .25;
+
+    public static final double kMaxAngularSpeed = .25;
 
     public static final class ShooterSubsystemConstants {
         public static final double FeederSpeed = 6;
