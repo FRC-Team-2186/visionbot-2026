@@ -109,7 +109,7 @@ public class aimperiodic extends Command{
                 // Aim assist only overrides turn when needed
         if (targetVisible && Math.abs(targetYaw) > kYawToleranceDegrees) {
             turn = -Constants.VISION_TURN_kP * targetYaw;
-            double max = Constants.kMaxAngularSpeed;
+            double max = Constants.kMaxAngularSpeed/1.5;
             turn = max*turn;
         }
 

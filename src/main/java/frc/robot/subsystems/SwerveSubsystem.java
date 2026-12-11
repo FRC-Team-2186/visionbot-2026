@@ -193,8 +193,10 @@ public class SwerveSubsystem extends SubsystemBase {
           .times(getSwerveDrive().getMaximumChassisVelocity());
     var scaled = SwerveMath.scaleTranslation(translation, 0.8);
 
-    var rotation = Math.pow(pAngularRotation, 3) * getSwerveDrive().getMaximumChassisAngularVelocity();
-
+    double sign = pAngularRotation/Math.abs(pAngularRotation);
+    //First power worked better
+    var rotation = sign*Math.pow(pAngularRotation, 2) * getSwerveDrive().getMaximumChassisAngularVelocity();
+    
     mSwerveDrive.drive(scaled, rotation, false, false);
   } 
 
